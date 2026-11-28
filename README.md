@@ -1,18 +1,21 @@
 # GEU Admissions 2027–28 – static landing page
 
-HTML + CSS, no build step, no server code. The enquiry form loads the EduLeap CRM widget.
+HTML + CSS, no build step, no server code. The enquiry form loads the EduLeap CRM widget and
+uses a small presentation script to theme its open Shadow DOM.
 
 ```
 index.html                  the page
 assets/css/style.css        all styles (mobile-first; breakpoints 560 / 861 / 1100px)
+assets/js/enquiry-theme.js  two-column widget fields and duplicate-title removal
 assets/fonts/               Sora + Inter (woff2)
 assets/brand/               logos, favicon
 assets/img/<section>/       images, named <name>-<width>.webp (used via srcset)
 ```
 
 ## Cache busting
-`index.html` and `thank-you.html` load `style.css?v=N`. Bump `N` whenever the stylesheet
-changes, or returning visitors may keep the old cached copy.
+`index.html` and `thank-you.html` load `style.css?v=N`; `index.html` also loads
+`enquiry-theme.js?v=N`. Bump the appropriate `N` when either file changes so returning
+visitors get the latest version.
 
 ## Preview
 Serve the folder over http (webfonts are blocked on `file://`), e.g.
@@ -26,13 +29,13 @@ Hero · Rankings tapes · 01 About · 02 Why GEU · 03 Programmes · 04 Placemen
 The right side of the hero (`<div class="hero__slot" id="apply">`) holds the EduLeap lead
 widget (key `mbs2026`), loaded from `staff-crm.vsilabs.co`. Every "Apply" button and programme
 link points to `#apply`. Submissions go straight from the widget to the EduLeap CRM; this site
-stores nothing. The widget uses its own title and success message, while the page supplies the
-white card and gold offset shadow.
+stores nothing. The page supplies the blue form header, white card and gold offset shadow.
 
 - **Fields, title, colour and success text** are supplied as `data-*` attributes in `index.html`.
   Check the live CRM configuration if the rendered widget differs from these values.
-- **Look**: the external widget controls its internal form UI. The page styles its surrounding
-  card without changing validation or submission behaviour.
+- **Look**: `assets/js/enquiry-theme.js` hides the widget's duplicate title and applies a
+  two-column field layout inside its open Shadow DOM at wider widths. Phones keep one column.
+  The script adds CSS classes only; it does not change validation or submission behaviour.
 
 ## Thank-you page (`thank-you.html`)
 This standalone page remains available in the landing-page design, but the supplied EduLeap
