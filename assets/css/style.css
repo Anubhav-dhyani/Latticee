@@ -111,24 +111,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .alt__label{font-size:13px;font-weight:600;color:var(--gold-2)}
 .alt__note{font-size:12px;color:rgba(255,255,255,.66)}
 
-/* NoPaperForms enquiry widget card */
-/* --form-h = the widget's natural content height. Set it once (and keep data-height in index.html equal):
-   if the live form shows its own scrollbar, raise it; if there is empty space under Submit, lower it. */
-.hero__slot{--form-h:610px;--card-h:calc(var(--form-h) + 72px);scroll-margin-top:100px;position:relative;z-index:1;width:min(100%,440px);margin:24px auto 36px;border-radius:20px;overflow:hidden;color:var(--text);
-  background:#fff;
-  box-shadow:0 30px 70px -28px rgba(0,0,0,.7)}
-.hero__form-head{position:relative;padding:12px 18px 20px;color:#fff;overflow:hidden;
-  background:repeating-radial-gradient(circle at 108% -12%,transparent 0 13px,rgba(245,183,0,.17) 13px 14px),radial-gradient(90% 130% at 0% 0%,rgba(59,107,255,.42),transparent 62%),linear-gradient(135deg,#123274 0%,#0A1B3F 100%)}
-.hero__form-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:10px;background:#fff;clip-path:polygon(0 100%,0 62%,5% 34%,10% 58%,17% 12%,25% 52%,32% 28%,40% 64%,48% 16%,56% 56%,63% 30%,71% 66%,79% 22%,87% 58%,93% 36%,100% 62%,100% 100%)}
-.hero__form-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0;font-family:var(--display);font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:#fff}
-.hero__form-badge{padding:2px 9px;border-radius:999px;background:rgba(245,183,0,.16);border:1px solid rgba(245,183,0,.4);font-family:var(--body,inherit);font-size:10.5px;font-weight:700;letter-spacing:.1em;line-height:1.5;color:#FFD34D}
-.hero__form-subtitle{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.74)}
-
-/* The widget: card height = header + exactly --form-h, so nothing clips and nothing scrolls twice */
-.npf_wgts{position:relative;min-height:var(--form-h);background:#fff}
-.npf_wgts iframe{display:block;width:100%!important;height:var(--form-h)!important;max-width:100%;border:0}
-/* Local (not whitelisted): hide NoPaperForms' "403" page; the card stays plain white at the real size */
-.npf_wgts.is-preview iframe{visibility:hidden}
+/* The EduLeap widget owns its fields and title; this shell follows the page's hero design. */
+.hero__slot{scroll-margin-top:100px;position:relative;z-index:1;width:min(100%,440px);margin:24px auto 36px;border-radius:20px;color:var(--text);background:#fff;
+  box-shadow:10px 10px 0 -2px var(--gold),0 30px 70px -28px rgba(0,0,0,.7)}
+.hero__slot>[data-eduleap-widget]{display:block;width:100%;min-height:500px;font-family:var(--body);color:var(--text)}
 
 /* ridge divider */
 .ridge{position:absolute;left:0;width:100%;height:56px;fill:#fff;pointer-events:none}
@@ -455,8 +441,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .hero__veil{background:linear-gradient(100deg,rgba(10,27,63,.97) 0,rgba(10,27,63,.9) 34%,rgba(10,27,63,.45) 62%,rgba(10,27,63,.25) 100%),linear-gradient(0deg,rgba(10,27,63,.7),transparent 35%)}
   .hero__year{top:auto;bottom:-3vw;left:-1.5vw;right:auto;font-size:min(36vw,560px)}
   .hero__grid{--pt:calc(var(--hdr) + 36px);grid-template-columns:minmax(0,1fr) minmax(340px,420px);align-items:center;gap:clamp(24px,4vw,64px);padding-top:var(--pt);min-height:calc(100svh - 70px)}
-  /* The extra height grows upward: shift the centred card up by half the added 110px, only when there is free space above it */
-  .hero__slot{width:100%;margin:0 0 0 auto;top:calc(-1 * clamp(0px, (100svh - 70px - var(--pt) - var(--card-h)) / 2, 55px))}
+  .hero__slot{width:100%;margin:0 0 0 auto}
   .hero__title{font-size:clamp(38px,3.9vw,60px);line-height:1.05}
   .hero__lede{font-size:17px}
   .alt{margin:34px 0 0;position:relative}
@@ -480,8 +465,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     .alt__value{font-size:clamp(22px,2vw,28px)}
   }
   @media (max-height:700px){
-    .hero__form-subtitle,.alt__note{display:none}
-    .hero__form-head{padding-bottom:18px}
+    .alt__note{display:none}
   }
 
   .ridge{height:90px}
@@ -650,13 +634,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .ty-link__go{font-size:18px;color:var(--blue);transition:transform .25s var(--ease)}
 .ty-link:hover .ty-link__go{transform:translateX(4px)}
 .ftr--plain{padding-bottom:40px}
-
-/* Inside the NoPaperForms iframe: only the compact card, while the script moves the tab to the full page */
-.ty-mini{display:none}
-.ty-framed body>*{display:none!important}
-.ty-framed body>.ty-mini{display:grid!important;min-height:100vh;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center}
-.ty-mini__t{margin-top:8px;font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-.ty-mini__p{font-size:14.5px;color:var(--muted)}
 
 @media (min-width:560px){
   .ty-links{grid-template-columns:1fr 1fr}

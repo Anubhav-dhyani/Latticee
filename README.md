@@ -1,20 +1,18 @@
 # GEU Admissions 2027–28 – static landing page
 
-HTML + CSS, no build step, no server code. The only JavaScript is the EduLeap enquiry
-widget and the small file that themes it (same design as the GEHU page, `D:\CP\gehuapply`).
+HTML + CSS, no build step, no server code. The enquiry form loads the EduLeap CRM widget.
 
 ```
 index.html                  the page
 assets/css/style.css        all styles (mobile-first; breakpoints 560 / 861 / 1100px)
-assets/js/enquiry-theme.js  restyles the EduLeap widget to match the hero (presentation only)
 assets/fonts/               Sora + Inter (woff2)
 assets/brand/               logos, favicon
 assets/img/<section>/       images, named <name>-<width>.webp (used via srcset)
 ```
 
 ## Cache busting
-`index.html` loads `style.css?v=N` and `enquiry-theme.js?v=N`. Bump `N` whenever either file
-changes, or returning visitors keep the old cached copy.
+`index.html` and `thank-you.html` load `style.css?v=N`. Bump `N` whenever the stylesheet
+changes, or returning visitors may keep the old cached copy.
 
 ## Preview
 Serve the folder over http (webfonts are blocked on `file://`), e.g.
@@ -28,28 +26,19 @@ Hero · Rankings tapes · 01 About · 02 Why GEU · 03 Programmes · 04 Placemen
 The right side of the hero (`<div class="hero__slot" id="apply">`) holds the EduLeap lead
 widget (key `mbs2026`), loaded from `staff-crm.vsilabs.co`. Every "Apply" button and programme
 link points to `#apply`. Submissions go straight from the widget to the EduLeap CRM; this site
-stores nothing.
+stores nothing. The widget uses its own title and success message, while the page supplies the
+white card and gold offset shadow.
 
-- **Fields, title, colour** are set in the CRM admin for the widget key. The live CRM config
-  overrides the `data-*` attributes in `index.html`, so change fields there.
-- **Look**: the widget renders in a Shadow DOM, so page CSS cannot style it.
-  `assets/js/enquiry-theme.js` (a copy of the GEHU theme with GEU fact chips) injects a stylesheet
-  into that shadow root: navy header band, white body, two fields per row, placeholders instead
-  of labels, blue submit button. The gold offset slab behind the card is page CSS (`.hero__slot`).
-  It never touches field names, validation or the request, so leads are unaffected. If EduLeap
-  renames its classes (`.el-card`, `.el-input`, …) the form falls back to the vendor styling.
+- **Fields, title, colour and success text** are supplied as `data-*` attributes in `index.html`.
+  Check the live CRM configuration if the rendered widget differs from these values.
+- **Look**: the external widget controls its internal form UI. The page styles its surrounding
+  card without changing validation or submission behaviour.
 
 ## Thank-you page (`thank-you.html`)
-Full page in the landing-page design (same header, hero, buttons, footer; styles in section 19
-of `style.css`). Set it as the widget's **redirect URL after successful submission** in the
-NoPaperForms admin, as an absolute URL on the **same origin** as the landing page
-(same `https`, same `www`/non-`www`), e.g. `https://<lp-domain>/<lp-path>/thank-you.html`.
-
-NoPaperForms opens that URL inside the form iframe. A small script in the page's `<head>`
-detects this, shows a compact "Enquiry received" card in the form, and moves the whole tab to
-the full thank-you page. If the browser blocks that (different origin), the card stays with a
-"Continue" button. Put conversion tags (Google Ads / Meta / GA4) in `thank-you.html`, inside
-`if (window.top === window.self)`, so they fire once.
+This standalone page remains available in the landing-page design, but the supplied EduLeap
+embed currently shows its success message in the widget. It does not redirect to this page.
+If a redirect is configured in the EduLeap CRM later, use the absolute URL
+`https://apply1.geu.ac.in/thank-you.html` and verify the resulting browser flow.
 
 ## Other behaviour without JavaScript
 - Mobile menu: `#menu` URL target (`:target`); tapping a section link closes it.
