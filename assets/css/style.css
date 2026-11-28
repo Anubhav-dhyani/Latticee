@@ -120,7 +120,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__form-title{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0;font-family:var(--display);font-size:19px;line-height:1.25;font-weight:700;letter-spacing:-.02em;color:#fff}
 .hero__form-badge{padding:2px 9px;border-radius:999px;background:rgba(245,183,0,.16);border:1px solid rgba(245,183,0,.4);font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.1em;line-height:1.5;color:#FFD34D}
 .hero__form-subtitle{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.78)}
-.hero__slot>[data-eduleap-widget]{display:block;width:100%;min-height:500px;border-radius:0 0 20px 20px;background:#fff;font-family:var(--body);color:var(--text)}
+.hero__slot>[data-eduleap-widget]{display:block;width:100%;border-radius:0 0 20px 20px;background:#fff;font-family:var(--body);color:var(--text)}
 
 /* ridge divider */
 .ridge{position:absolute;left:0;width:100%;height:56px;fill:#fff;pointer-events:none}
